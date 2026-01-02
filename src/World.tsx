@@ -2,7 +2,7 @@ import { RigidBody } from '@react-three/rapier'
 import { useRef } from 'react'
 import { Mesh } from 'three'
 import { COLORS, WORLD_CONFIG } from './constants'
-import { Skybox } from '@xrift/world-components'
+import { Skybox, SpawnPoint } from '@xrift/world-components'
 
 export interface WorldProps {
     position?: [number, number, number]
@@ -16,6 +16,7 @@ export const World: React.FC<WorldProps> = ({ position = [0, 0, 0], scale = 1 })
     return (
         <group position={position} scale={scale}>
             <Skybox topColor={0x333333} bottomColor={0x888888} />
+            <SpawnPoint position={[0, 0.01, 8]} yaw={0} />
 
 
             {/* 照明設定 */}
