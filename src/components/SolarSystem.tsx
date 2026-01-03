@@ -106,7 +106,11 @@ export const SolarSystem = () => {
           receiveShadow
         >
           <sphereGeometry args={[1, 64, 64]} />
-          <meshStandardMaterial map={earthTexture} />
+          <meshStandardMaterial
+            map={earthTexture}
+            emissive="#111111"
+            emissiveIntensity={0.9}
+          />
         </mesh>
 
         {/* 月の公転グループ（軌道傾斜 5.145°） */}
