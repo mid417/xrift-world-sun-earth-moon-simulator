@@ -85,12 +85,12 @@ export const SolarSystem = () => {
       {/* 太陽光源 */}
       <pointLight 
         position={[0, 2, 0]} 
-        intensity={100} 
-        distance={100} 
+        intensity={200} 
+        distance={150} 
         decay={2}
         castShadow
-        shadow-mapSize-width={2048}
-        shadow-mapSize-height={2048}
+        shadow-mapSize-width={512}
+        shadow-mapSize-height={512}
         shadow-camera-near={0.5}
         shadow-camera-far={50}
       />

@@ -26,14 +26,13 @@ export const World: React.FC<WorldProps> = ({
       {/* ランダムな星空 */}
       <StarrySkybox radius={500} starCount={10000} />
 
-      {/* スポーン位置（太陽から少し離れた位置） */}
-      <SpawnPoint position={[0, 1, 15]} yaw={Math.PI} />
-
-      {/* 環境光（微弱） */}
-      <ambientLight intensity={0.1} />
-
-      {/* 太陽系 */}
-      <SolarSystem />
+      {/* 透明な床（プレイヤーが落ちないように） */}
+      <RigidBody type="fixed" colliders="cuboid" restitution={0} friction={0.5}>
+        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]}>
+          <planeGeometry args={[worldSize, worldSize]} />
+          <meshBasicMaterial transparent opacity={0} />
+        </mesh>
+      </RigidBody>
 
       {/* グリッド表示 */}
       <Grid
@@ -50,13 +49,15 @@ export const World: React.FC<WorldProps> = ({
         infiniteGrid={false}
       />
 
-      {/* 透明な床（プレイヤーが落ちないように） */}
-      <RigidBody type="fixed" colliders="cuboid" restitution={0} friction={0.5}>
-        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]}>
-          <planeGeometry args={[worldSize, worldSize]} />
-          <meshBasicMaterial transparent opacity={0} />
-        </mesh>
-      </RigidBody>
+      {/* スポーン位置（太陽から少し離れた位置） */}
+      <SpawnPoint position={[0, 0, 15]} yaw={Math.PI} />
+
+      {/* 環境光（微弱） */}
+      <ambientLight intensity={0.1} />
+
+      {/* 太陽系 */}
+      <SolarSystem />
+
     </group>
   );
 };
